@@ -1141,6 +1141,14 @@ fn get_valid_subkey() -> String {
         return subkey;
     }
     let app_name = crate::get_app_name();
+    // MSI installs write BuildDate/InstallLocation here, not under Uninstall\<AppName>.
+    // Check it first so is_installed_lower_version() reads the MSI build date instead of an empty string.
+    let subkey = format!(
+        "HKEY_LOCAL_MACHINE\\Software\\{app_name}\\InstallState\\{app_name}"
+    );
+    if !get_reg_of(&subkey, "InstallLocation").is_empty() {
+        return subkey;
+    }
     let subkey = get_subkey(&app_name, true);
     if !get_reg_of(&subkey, "InstallLocation").is_empty() {
         return subkey;
