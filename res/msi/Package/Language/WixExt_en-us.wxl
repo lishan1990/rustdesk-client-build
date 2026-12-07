@@ -12,21 +12,21 @@
 <!--
 Adapted by RustDesk for Custom Dialogs insertions
 -->
-<WixLocalization Culture="en-us"
+<WixLocalization Culture="en-us" Codepage="65001"
 	xmlns="http://wixtoolset.org/schemas/v4/wxl">
 
 	<!-- Firewall Extension needs translation here -->
-	<String Id="msierrFirewallCannotConnect" Overridable="yes" Value="Cannot connect to Windows Firewall. ([2]   [3]   [4]   [5])" />
+	<String Id="msierrFirewallCannotConnect" Overridable="yes" Value="无法连接到 Windows 防火墙。（[2] [3] [4] [5]）" />
 
-	<String Id="WixSchedFirewallExceptionsInstall" Overridable="yes" Value="Configuring Windows Firewall" />
-	<String Id="WixSchedFirewallExceptionsUninstall" Overridable="yes" Value="Configuring Windows Firewall" />
-	<String Id="WixRollbackFirewallExceptionsInstall" Overridable="yes" Value="Rolling back Windows Firewall configuration" />
-	<String Id="WixExecFirewallExceptionsInstall" Overridable="yes" Value="Installing Windows Firewall configuration" />
-	<String Id="WixRollbackFirewallExceptionsUninstall" Overridable="yes" Value="Rolling back Windows Firewall configuration" />
-	<String Id="WixExecFirewallExceptionsUninstall" Overridable="yes" Value="Uninstalling Windows Firewall configuration" />
+	<String Id="WixSchedFirewallExceptionsInstall" Overridable="yes" Value="正在配置 Windows 防火墙" />
+	<String Id="WixSchedFirewallExceptionsUninstall" Overridable="yes" Value="正在配置 Windows 防火墙" />
+	<String Id="WixRollbackFirewallExceptionsInstall" Overridable="yes" Value="正在回滚 Windows 防火墙配置" />
+	<String Id="WixExecFirewallExceptionsInstall" Overridable="yes" Value="正在安装 Windows 防火墙配置" />
+	<String Id="WixRollbackFirewallExceptionsUninstall" Overridable="yes" Value="正在回滚 Windows 防火墙配置" />
+	<String Id="WixExecFirewallExceptionsUninstall" Overridable="yes" Value="正在卸载 Windows 防火墙配置" />
 
 	<!-- Util Extension does not need translation here, because it is already in official WiX Toolkit -->
-	<String Id="msierrSecureObjectsFailedCreateSD" Overridable="yes" Value="Could not create security descriptor [3]\[4], error: [2]" />
-	<String Id="msierrSecureObjectsFailedSet" Overridable="yes" Value="Could not apply object security descriptor [3], error: [2]" />
-	<String Id="msierrSecureObjectsUnknownType" Overridable="yes" Value="Unknown object type [3], error: [2]" />
+	<String Id="msierrSecureObjectsFailedCreateSD" Overridable="yes" Value="无法创建安全描述符 [3]\[4]，错误：[2]" />
+	<String Id="msierrSecureObjectsFailedSet" Overridable="yes" Value="无法应用对象安全描述符 [3]，错误：[2]" />
+	<String Id="msierrSecureObjectsUnknownType" Overridable="yes" Value="未知对象类型 [3]，错误：[2]" />
 </WixLocalization>

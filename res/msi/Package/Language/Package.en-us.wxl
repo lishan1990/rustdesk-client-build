@@ -1,52 +1,118 @@
 ﻿<!--
 This file contains the declaration of all the localizable strings.
 -->
-<WixLocalization Culture="en-us" Codepage="1252"
+<WixLocalization Culture="en-us" Codepage="65001" SummaryInformationCodepage="65001"
 	xmlns="http://wixtoolset.org/schemas/v4/wxl">
 
-	<String Id="SummaryCodepage" Value="1252" />
-	<String Id="ProductLanguage" Value="1033" />
+	<String Id="SummaryCodepage" Value="65001" />
+	<String Id="ProductLanguage" Value="2052" />
 
 	<!-- General strings -->
-	<String Id="DowngradeError" Value="A newer version of [ProductName] is already installed." />
-
-	<String Id="AR_Comment" Value="RustDesk" />
-
-	<String Id="F_App" Value="RustDesk" />
-	<String Id="F_App_Desc" Value="RustDesk - Main programs installations." />
-
-	<String Id="SC_Uninstall" Value="Uninstall RustDesk" />
-	<String Id="SC_Uninstall_Desc" Value="Removes RustDesk or parts of it from the computer" />
-
-	<!-- Client related strings -->
-	<String Id="F_Client" Value="Client" />
-	<String Id="F_Client_Desc" Value="The user interface. Plays media files." />
+	<String Id="DowngradeError" Value="已安装更新版本的 [ProductName]。" />
+	<String Id="AR_Comment" Value="逍遥远控" />
+	<String Id="F_App" Value="[ProductName]" />
+	<String Id="F_App_Desc" Value="[ProductName] 主程序安装。" />
+	<String Id="SC_Uninstall" Value="卸载 [ProductName]" />
+	<String Id="SC_Uninstall_Desc" Value="删除 [ProductName] 或其组件。" />
+	<String Id="F_Client" Value="客户端" />
+	<String Id="F_Client_Desc" Value="用户界面。" />
 	<String Id="F_LAVFilters" Value="LAV Filters" />
-	<String Id="F_LAVFilters_Desc" Value="Recommended directshow filters for best audio and video playback experience." />
+	<String Id="F_LAVFilters_Desc" Value="推荐的 DirectShow 滤镜，可获得最佳音视频体验。" />
+	<String Id="SC_Client" Value="[ProductName]" />
+	<String Id="SC_Client_Desc" Value="启动 [ProductName]。" />
+	<String Id="SC_Client_Tray" Value="[ProductName] 托盘" />
+	<String Id="SC_Client_Tray_Desc" Value="启动 [ProductName] 托盘程序。" />
+	<String Id="F_Server" Value="服务端" />
+	<String Id="F_Server_Desc" Value="[ProductName] 服务端组件。" />
+	<String Id="Service_DisplayName" Value="[ProductName] 服务" />
+	<String Id="Service_Description" Value="该服务运行 [ProductName] 服务端。" />
+	<String Id="LC_OS" Value="[ProductName] 需要至少 Windows 7 / 2008 R2。" />
+	<String Id="LC_ADMIN" Value="需要管理员权限才能安装 [ProductName]。" />
+	<String Id="AnotherAppDialogTitle" Value="取消安装" />
+	<String Id="AnotherAppDialogDescription" Value="该程序已通过自安装方式安装，请先卸载后再试。" />
 
-	<String Id="SC_Client" Value="RustDesk" />
-	<String Id="SC_Client_Desc" Value="Start RustDesk." />
+	<!-- Custom install dialog strings -->
+	<String Id="MyInstallDirDlgDesktopShortcuts" Value="创建桌面图标" />
+	<String Id="MyInstallDirDlgStartMenuShortcuts" Value="创建开始菜单快捷方式" />
+	<String Id="MyInstallDirDlgPrinter" Value="安装 [ProductName] 打印机" />
 
-	<String Id="SC_Client_Tray" Value="RustDesk Tray" />
-	<String Id="SC_Client_Tray_Desc" Value="Start RustDesk tray." />
+	<!-- WiX UI overrides: buttons -->
+	<String Id="WixUIBack" Value="上一步(&amp;B)" />
+	<String Id="WixUINext" Value="下一步(&amp;N)" />
+	<String Id="WixUICancel" Value="取消" />
+	<String Id="WixUIFinish" Value="完成(&amp;F)" />
+	<String Id="WixUIOK" Value="确定" />
+	<String Id="WixUIPrint" Value="打印(&amp;P)" />
 
-	<!-- Server related strings -->
-	<String Id="F_Server" Value="Server" />
-	<String Id="F_Server_Desc" Value="The server part of RustDesk. Provides the MediaLibrary and other services." />
+	<!-- WiX UI overrides: welcome / license -->
+	<String Id="WelcomeDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}欢迎使用 [ProductName] 安装向导" />
+	<String Id="WelcomeDlgDescription" Value="安装向导将在您的计算机上安装 [ProductName]。单击“下一步”继续，或单击“取消”退出安装向导。" />
+	<String Id="LicenseAgreementDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="LicenseAgreementDlgTitle" Value="{\WixUI_Font_Title}最终用户许可协议" />
+	<String Id="LicenseAgreementDlgDescription" Value="请仔细阅读以下许可协议。" />
+	<String Id="LicenseAgreementDlgLicenseAcceptedCheckBox" Value="我(&amp;A)接受许可协议中的条款" />
 
-	<String Id="Service_DisplayName" Value="RustDesk Service" />
-	<String Id="Service_Description" Value="This service runs the RustDesk Server." />
+	<!-- WiX UI overrides: destination folder -->
+	<String Id="InstallDirDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}目标文件夹" />
+	<String Id="InstallDirDlgDescription" Value="单击“下一步”安装到默认文件夹，或单击“更改”选择其他文件夹。" />
+	<String Id="InstallDirDlgFolderLabel" Value="将 [ProductName] 安装到：" />
+	<String Id="InstallDirDlgChange" Value="更改(&amp;C)..." />
 
-	<!-- Launch Conditions -->
-	<String Id="LC_OS" Value="[ProductName] requires minimum Windows 7 / 2008 R2 as operating system." />
-	<String Id="LC_ADMIN" Value="You need to be an administrator to install [ProductName]." />
+	<!-- WiX UI overrides: ready to install -->
+	<String Id="VerifyReadyDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="VerifyReadyDlgInstall" Value="安装(&amp;I)" />
+	<String Id="VerifyReadyDlgInstallText" Value="单击“安装”开始安装。单击“上一步”检查或更改安装设置。单击“取消”退出向导。" />
+	<String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}已准备安装 [ProductName]" />
+	<String Id="VerifyReadyDlgChange" Value="更改(&amp;C)" />
+	<String Id="VerifyReadyDlgChangeText" Value="单击“更改”开始更改安装。单击“上一步”检查或更改安装设置。单击“取消”退出向导。" />
+	<String Id="VerifyReadyDlgChangeTitle" Value="{\WixUI_Font_Title}已准备更改 [ProductName]" />
+	<String Id="VerifyReadyDlgRepair" Value="修复(&amp;R)" />
+	<String Id="VerifyReadyDlgRepairText" Value="单击“修复”修复 [ProductName] 的安装。单击“上一步”检查或更改安装设置。单击“取消”退出向导。" />
+	<String Id="VerifyReadyDlgRepairTitle" Value="{\WixUI_Font_Title}已准备修复 [ProductName]" />
+	<String Id="VerifyReadyDlgRemove" Value="删除(&amp;M)" />
+	<String Id="VerifyReadyDlgRemoveText" Value="单击“删除”从计算机中移除 [ProductName]。单击“上一步”检查或更改安装设置。单击“取消”退出向导。" />
+	<String Id="VerifyReadyDlgRemoveTitle" Value="{\WixUI_Font_Title}已准备删除 [ProductName]" />
 
-	<!-- User Interfaces -->
-	<String Id="AnotherAppDialogTitle" Value="Cancel installation."/>
-	<String Id="AnotherAppDialogDescription" Value="The application is installed by self-installation method, please uninstall it first."/>
+	<!-- WiX UI overrides: progress -->
+	<String Id="ProgressDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="ProgressDlgTextInstalling" Value="安装向导正在安装 [ProductName]，请稍候。" />
+	<String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}正在安装 [ProductName]" />
+	<String Id="ProgressDlgTextChanging" Value="安装向导正在更改 [ProductName]，请稍候。" />
+	<String Id="ProgressDlgTitleChanging" Value="{\WixUI_Font_Title}正在更改 [ProductName]" />
+	<String Id="ProgressDlgTextRepairing" Value="安装向导正在修复 [ProductName]，请稍候。" />
+	<String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}正在修复 [ProductName]" />
+	<String Id="ProgressDlgTextRemoving" Value="安装向导正在删除 [ProductName]，请稍候。" />
+	<String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}正在删除 [ProductName]" />
+	<String Id="ProgressDlgStatusLabel" Value="状态：" />
 
-	<String Id="MyInstallDirDlgDesktopShortcuts" Value="Create desktop icon" />
-	<String Id="MyInstallDirDlgStartMenuShortcuts" Value="Create start menu shortcuts" />
-	<String Id="MyInstallDirDlgPrinter" Value="Install RustDesk Printer" />
+	<!-- WiX UI overrides: exit / maintenance -->
+	<String Id="ExitDialog_Title" Value="[ProductName] 安装程序" />
+	<String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}[ProductName] 安装向导已完成" />
+	<String Id="ExitDialogDescription" Value="单击“完成”退出安装向导。" />
+	<String Id="MaintenanceWelcomeDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}欢迎使用 [ProductName] 安装向导" />
+	<String Id="MaintenanceWelcomeDlgDescription" Value="安装向导可更改 [ProductName] 的安装方式或将其卸载。单击“下一步”继续，或单击“取消”退出。" />
+	<String Id="MaintenanceTypeDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}更改、修复或删除安装" />
+	<String Id="MaintenanceTypeDlgDescription" Value="选择要执行的操作。" />
+	<String Id="MaintenanceTypeDlgChangeButton" Value="更改(&amp;C)" />
+	<String Id="MaintenanceTypeDlgRepairButton" Value="修复(&amp;R)" />
+	<String Id="MaintenanceTypeDlgRemoveButton" Value="删除(&amp;M)" />
 
+	<!-- WiX UI overrides: disk / errors / browse -->
+	<String Id="DiskCostDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="DiskCostDlgTitle" Value="{\WixUI_Font_Title}磁盘空间要求" />
+	<String Id="DiskCostDlgDescription" Value="安装所选功能所需的磁盘空间。" />
+	<String Id="CancelDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="CancelDlgText" Value="确定要取消 [ProductName] 安装吗？" />
+	<String Id="ErrorDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="ErrorDlgErrorText" Value="信息文本" />
+	<String Id="InvalidDirDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="InvalidDirDlgText" Value="安装目录必须位于本地硬盘上。" />
+	<String Id="BrowseDlg_Title" Value="[ProductName] 安装程序" />
+	<String Id="BrowseDlgTitle" Value="{\WixUI_Font_Title}更改目标文件夹" />
+	<String Id="BrowseDlgDescription" Value="浏览并选择目标文件夹" />
+	<String Id="BrowseDlgPathLabel" Value="文件夹名称(&amp;F)：" />
 </WixLocalization>
