@@ -134,6 +134,8 @@ jobs:
             exit 1
           fi
           printf '%s' "$CUSTOM_CONFIG" > custom-embed.txt
+          # Self-hosted API server has TLS disabled; force plain HTTP for any configured HTTPS API URL.
+          sed -i 's|^api-server=https://|api-server=http://|' custom-embed.txt
           echo "embedded config keys:"
           cut -d= -f1 custom-embed.txt | grep -v '^#' | grep -v '^$'
         env:
@@ -651,6 +653,8 @@ jobs:
             exit 1
           fi
           printf '%s' "$CUSTOM_CONFIG" > custom-embed.txt
+          # Self-hosted API server has TLS disabled; force plain HTTP for any configured HTTPS API URL.
+          sed -i 's|^api-server=https://|api-server=http://|' custom-embed.txt
           echo "embedded config keys:"
           cut -d= -f1 custom-embed.txt | grep -v '^#' | grep -v '^$'
         env:
@@ -846,6 +850,8 @@ jobs:
             exit 1
           fi
           printf '%s' "$CUSTOM_CONFIG" > custom-embed.txt
+          # Self-hosted API server has TLS disabled; force plain HTTP for any configured HTTPS API URL.
+          sed -i 's|^api-server=https://|api-server=http://|' custom-embed.txt
           echo "embedded config keys:"
           cut -d= -f1 custom-embed.txt | grep -v '^#' | grep -v '^$'
         env:
@@ -1027,6 +1033,8 @@ jobs:
             exit 1
           fi
           printf '%s' "$CUSTOM_CONFIG" > custom-embed.txt
+          # Self-hosted API server has TLS disabled; force plain HTTP for any configured HTTPS API URL.
+          sed -i 's|^api-server=https://|api-server=http://|' custom-embed.txt
           echo "embedded config keys:"
           cut -d= -f1 custom-embed.txt | grep -v '^#' | grep -v '^$'
         env:
