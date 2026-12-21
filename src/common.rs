@@ -2649,6 +2649,28 @@ pub fn read_custom_client(config: &str) {
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
     }) {
+        // Dashboard-generated plain configs must be routed to the same maps the
+        // official signed config uses. get_option() reads OVERWRITE_SETTINGS,
+        // get_builtin_option() reads BUILTIN_SETTINGS, and mainGetLocalOption()
+        // reads OVERWRITE_LOCAL_SETTINGS -- NOT HARD_SETTINGS. Writing every key
+        // only to HARD_SETTINGS makes `api-server`, `hide-network-settings` and
+        // `allow-temp-password` silently fall back to official defaults.
+        let mut map_display_settings = HashMap::new();
+        for s in keys::KEYS_DISPLAY_SETTINGS {
+            map_display_settings.insert(s.replace("_", "-"), s);
+        }
+        let mut map_local_settings = HashMap::new();
+        for s in keys::KEYS_LOCAL_SETTINGS {
+            map_local_settings.insert(s.replace("_", "-"), s);
+        }
+        let mut map_settings = HashMap::new();
+        for s in keys::KEYS_SETTINGS {
+            map_settings.insert(s.replace("_", "-"), s);
+        }
+        let mut map_buildin_settings = HashMap::new();
+        for s in keys::KEYS_BUILDIN_SETTINGS {
+            map_buildin_settings.insert(s.replace("_", "-"), s);
+        }
         let mut applied = false;
         for line in config.lines() {
             let line = line.trim();
@@ -2672,8 +2694,63 @@ pub fn read_custom_client(config: &str) {
             applied = true;
             if key == "app-name" {
                 *config::APP_NAME.write().unwrap() = value.to_owned();
-            } else {
-                config::HARD_SETTINGS
+                continue;
+            }
+            // custom keys consumed via HARD_SETTINGS by the Rust side
+            // (custom-rendezvous-server, relay-server, key, ...): always set them.
+            config::HARD_SETTINGS
+                .write()
+                .unwrap()
+                .insert(key.to_owned(), value.to_owned());
+            // Route into the dedicated maps so get_option/get_builtin_option/
+            // mainGetLocalOption can see the values as well.
+            let key_norm = key.replace('_', "-");
+            if let Some(k) = map_display_settings.get(&key_norm) {
+                config::OVERWRITE_DISPLAY_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert((*k).to_owned(), value.to_owned());
+            }
+            if let Some(k) = map_local_settings.get(&key_norm) {
+                config::OVERWRITE_LOCAL_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert((*k).to_owned(), value.to_owned());
+            }
+            if let Some(k) = map_settings.get(&key_norm) {
+                config::OVERWRITE_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert((*k).to_owned(), value.to_owned());
+            }
+            if let Some(k) = map_buildin_settings.get(&key_norm) {
+                config::BUILTIN_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert((*k).to_owned(), value.to_owned());
+            }
+            // Custom keys not in any official list but consumed by our UI/Rust
+            // patches: allow-temp-password -> mainGetLocalOption();
+            // allow-hide-cm -> Config::get_option() in password_security::hide_cm().
+            // Store under both spellings and in both maps so every reader sees it.
+            if key == "allow-temp-password"
+                || key == "allow_hide_cm"
+                || key == "allow-hide-cm"
+            {
+                let k = key.replace('-', "_");
+                config::OVERWRITE_LOCAL_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert(k.clone(), value.to_owned());
+                config::OVERWRITE_LOCAL_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert(key.to_owned(), value.to_owned());
+                config::OVERWRITE_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert(k, value.to_owned());
+                config::OVERWRITE_SETTINGS
                     .write()
                     .unwrap()
                     .insert(key.to_owned(), value.to_owned());
