@@ -329,8 +329,8 @@ jobs:
           # Dashboard-generated config is plain key=value text. RustDesk reads it from
           # custom.txt next to the executable, so place it into the Windows payload
           # before portable packaging and MSI packaging.
-          cp custom-embed.txt ./rustdesk/custom.txt
-          echo "Windows custom.txt bytes: $(wc -c < ./rustdesk/custom.txt)"
+          Copy-Item custom-embed.txt ./rustdesk/custom.txt -Force
+          Write-Host "Windows custom.txt bytes: $((Get-Item ./rustdesk/custom.txt).Length)"
 
           # Download usbmmidd_v2.zip and extract it to ./rustdesk
           Invoke-WebRequest -Uri https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip -OutFile usbmmidd_v2.zip
