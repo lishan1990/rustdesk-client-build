@@ -2709,25 +2709,25 @@ pub fn read_custom_client(config: &str) {
                 config::OVERWRITE_DISPLAY_SETTINGS
                     .write()
                     .unwrap()
-                    .insert((*k).to_owned(), value.to_owned());
+                    .insert((*k).to_string(), value.to_owned());
             }
             if let Some(k) = map_local_settings.get(&key_norm) {
                 config::OVERWRITE_LOCAL_SETTINGS
                     .write()
                     .unwrap()
-                    .insert((*k).to_owned(), value.to_owned());
+                    .insert((*k).to_string(), value.to_owned());
             }
             if let Some(k) = map_settings.get(&key_norm) {
                 config::OVERWRITE_SETTINGS
                     .write()
                     .unwrap()
-                    .insert((*k).to_owned(), value.to_owned());
+                    .insert((*k).to_string(), value.to_owned());
             }
             if let Some(k) = map_buildin_settings.get(&key_norm) {
                 config::BUILTIN_SETTINGS
                     .write()
                     .unwrap()
-                    .insert((*k).to_owned(), value.to_owned());
+                    .insert((*k).to_string(), value.to_owned());
             }
             // Custom keys not in any official list but consumed by our UI/Rust
             // patches: allow-temp-password -> mainGetLocalOption();
