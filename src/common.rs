@@ -2632,6 +2632,57 @@ pub fn get_dst_align_rgba() -> usize {
 }
 
 pub fn read_custom_client(config: &str) {
+    // Custom builds from the dashboard embed plain `key=value` lines.
+    // Official custom client config is signed base64 JSON; try the simple format first
+    // so the dashboard-generated custom.txt works without a signing key.
+    if config.lines().any(|line| {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            return false;
+        }
+        let Some((key, _)) = line.split_once('=') else {
+            return false;
+        };
+        !key.is_empty()
+            && key.len() <= 64
+            && key
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    }) {
+        let mut applied = false;
+        for line in config.lines() {
+            let line = line.trim();
+            if line.is_empty() || line.starts_with('#') {
+                continue;
+            }
+            let Some((key, value)) = line.split_once('=') else {
+                continue;
+            };
+            let key = key.trim();
+            let value = value.trim();
+            if key.is_empty()
+                || value.is_empty()
+                || key.len() > 64
+                || !key
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+            {
+                continue;
+            }
+            applied = true;
+            if key == "app-name" {
+                *config::APP_NAME.write().unwrap() = value.to_owned();
+            } else {
+                config::HARD_SETTINGS
+                    .write()
+                    .unwrap()
+                    .insert(key.to_owned(), value.to_owned());
+            }
+        }
+        if applied {
+            return;
+        }
+    }
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
